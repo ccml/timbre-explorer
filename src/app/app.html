@@ -1,0 +1,259 @@
+<div class="shell">
+  <header>
+    <h1>TimbreExplorer</h1>
+    @if (!guided()) {
+      <button
+        #discover
+        type="button"
+        class="discover"
+        title="Comprendre le timbre en sept étapes"
+        (click)="tour.start()"
+      >
+        Découvrir
+      </button>
+      <button
+        #dare
+        type="button"
+        class="discover"
+        title="Reproduire un timbre mystère à l’oreille"
+        (click)="challenge.start()"
+      >
+        Défi
+      </button>
+      <label>
+        Timbre
+        <select (change)="onPreset($event)">
+          @for (family of families; track family.name) {
+            <optgroup [label]="family.name">
+              @for (preset of family.presets; track preset.id) {
+                <option [value]="preset.id" [selected]="preset.id === store.presetId()">
+                  {{ preset.timbre.name }}
+                </option>
+              }
+            </optgroup>
+          }
+          @if (store.imported(); as imported) {
+            <option [value]="importedId" [selected]="store.presetId() === importedId">
+              Importé : {{ imported.name }}
+            </option>
+          }
+        </select>
+      </label>
+      <button
+        type="button"
+        title="Un fichier audio contenant une seule note"
+        [disabled]="importer.status()?.kind === 'working'"
+        (click)="file.click()"
+      >
+        Importer un son
+      </button>
+      <input #file type="file" accept="audio/*" hidden (change)="onFile($event)" />
+      <button type="button" [disabled]="!store.modified()" (click)="store.reset()">
+        Réinitialiser
+      </button>
+      <span class="state" role="status">{{ store.modified() ? 'modifié' : '' }}</span>
+    }
+    <label class="volume">
+      Volume
+      <input
+        type="range"
+        min="0"
+        max="1"
+        step="0.01"
+        [value]="engine.volume()"
+        (input)="onVolume($event)"
+      />
+    </label>
+    <button type="button" (click)="silence()">Couper le son</button>
+  </header>
+
+  @if (importer.status(); as status) {
+    <p class="notice" [attr.role]="status.kind === 'error' ? 'alert' : 'status'">
+      {{ status.text }}
+      @if (status.kind !== 'working') {
+        <button type="button" (click)="importer.dismiss()">Fermer</button>
+      }
+    </p>
+  }
+  @if (engine.failed()) {
+    <p class="notice" role="alert">Le son n’a pas pu démarrer. Rejouez une note pour réessayer.</p>
+  }
+  @if (update.ready() || update.broken()) {
+    <p class="notice" role="status">
+      @if (update.broken()) {
+        L’application doit être rechargée pour continuer à fonctionner.
+      } @else {
+        Une nouvelle version est disponible.
+      }
+      <button type="button" (click)="update.apply()">Recharger</button>
+    </p>
+  }
+
+  @if (tour.lesson()) {
+    <app-tour />
+  } @else if (challenge.active()) {
+    <app-challenge />
+  } @else {
+    <div class="compare" role="group" aria-label="Comparaison avec l’original">
+      <span>Comparer</span>
+      <button
+        type="button"
+        [attr.aria-pressed]="comparison.playing() === 'original'"
+        (click)="comparison.toggle('original')"
+      >
+        {{ store.original() ? 'Son d’origine' : 'Timbre de départ' }}
+      </button>
+      <button
+        type="button"
+        [attr.aria-pressed]="comparison.playing() === 'version'"
+        (click)="comparison.toggle('version')"
+      >
+        Ma version
+      </button>
+      <button type="button" (click)="comparison.toggle('both')">
+        {{ comparison.mode() === 'both' ? 'Arrêter' : 'L’un puis l’autre' }}
+      </button>
+      <span class="hint message">
+        @if (store.original()) {
+          Même hauteur, même durée, même volume.
+        } @else if (store.modified()) {
+          Sur la dernière note jouée, au même volume.
+        } @else {
+          Modifiez le timbre pour entendre une différence.
+        }
+      </span>
+    </div>
+    <div class="compare" role="group" aria-label="Rendre le son plus…">
+      <span>Rendre plus</span>
+      @for (tweak of tweaks; track tweak.id) {
+        <button type="button" (click)="onTweak(tweak)">{{ tweak.label }}</button>
+      }
+      <span class="hint message" role="status">{{
+        tweaker.message() || 'Chaque clic va un peu plus loin.'
+      }}</span>
+      <button type="button" [disabled]="!tweaker.canUndo()" (click)="onUndo()">Annuler</button>
+    </div>
+  }
+
+  <main [class.tour]="guided()">
+    <section class="partials" aria-labelledby="partials-title">
+      <div class="title">
+        <div class="count">
+          <h2 id="partials-title">Partiels</h2>
+          <app-term term="partiel" />
+          @if (!guided()) {
+            <app-partial-count
+              [count]="store.timbre().partials.length"
+              (countChange)="onPartialCount($event)"
+            />
+          }
+        </div>
+        @if (!guided()) {
+          <div class="params" role="group" aria-label="Réglage affiché">
+            @for (choice of partialParams; track choice.id) {
+              <button
+                type="button"
+                [attr.aria-pressed]="choice === param()"
+                (click)="param.set(choice)"
+              >
+                {{ choice.label }}
+              </button>
+            }
+          </div>
+        }
+      </div>
+      <app-partial-bars
+        [class.gliding]="gliding()"
+        [inert]="barsLocked()"
+        [partials]="store.timbre().partials"
+        [param]="shownParam()"
+        [target]="challenge.result()?.target"
+        [(selected)]="selectedPartial"
+        [ratioEditable]="!guided()"
+        (ratioChange)="store.setPartialRatio($event.index, $event.ratio)"
+        (positionChange)="store.setPartialParam(shownParam(), $event.index, $event.position)"
+      />
+      <p class="hint">
+        {{ shownParam().hint }} En bas : fréquence, en multiple de la note{{
+          guided() ? '.' : ' (cliquez pour changer).'
+        }}
+      </p>
+    </section>
+    @if (showWave()) {
+      <section class="wave" aria-labelledby="wave-title">
+        <div class="title">
+          <div class="count">
+            <h2 id="wave-title">Forme d’onde</h2>
+            <app-term term="onde" />
+          </div>
+        </div>
+        <app-waveform-view />
+      </section>
+    }
+    @if (shownPanel(); as shown) {
+      <section class="envelope" aria-label="Enveloppe et bruit">
+        @if (!guided()) {
+          <div class="params" role="group" aria-label="Réglages affichés">
+            <button
+              type="button"
+              [attr.aria-pressed]="panel() === 'envelope'"
+              (click)="panel.set('envelope')"
+            >
+              Enveloppe
+            </button>
+            <button
+              type="button"
+              [attr.aria-pressed]="panel() === 'noise'"
+              (click)="panel.set('noise')"
+            >
+              Bruit
+            </button>
+            <app-term class="about" [term]="shown === 'envelope' ? 'enveloppe' : 'bruit'" />
+          </div>
+        }
+        @if (shown === 'envelope') {
+          <app-envelope-editor
+            [envelope]="store.timbre().envelope"
+            [partial]="selection().envelope"
+            [partialRatio]="selection().ratio"
+            (envelopeChange)="store.setEnvelope($event.param, $event.value)"
+          />
+        } @else {
+          <app-noise-editor
+            [noise]="store.timbre().noise"
+            (noiseChange)="store.setNoise($event.param, $event.value)"
+          />
+        }
+      </section>
+    }
+  </main>
+
+  <footer>
+    <div class="octave">
+      <app-midi-status />
+      <span
+        >Clavier d’ordinateur : rangées Z/W à M et Q/A à I, octave
+        {{ computerKeyboard.octave() }}</span
+      >
+      <button
+        type="button"
+        aria-label="Octave inférieure"
+        (click)="computerKeyboard.shiftOctave(-1)"
+      >
+        −
+      </button>
+      <button
+        type="button"
+        aria-label="Octave supérieure"
+        (click)="computerKeyboard.shiftOctave(1)"
+      >
+        +
+      </button>
+    </div>
+    <app-piano-keyboard
+      [activeNotes]="litNotes()"
+      (noteOn)="play($event)"
+      (noteOff)="release($event)"
+    />
+  </footer>
+</div>

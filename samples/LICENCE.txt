@@ -1,0 +1,108 @@
+Enregistrements de Versilian Studios (VSCO 2 Community Edition et VCSL), publiés
+sous Creative Commons CC0 1.0 (domaine public).
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Ils ne servent qu'à scripts/generate-presets.mjs : l'application ne les contient pas.
+
+hautbois/Oboe_Sus_F3_v3_Main.wav
+  https://github.com/sgossner/VSCO-2-CE (commit 440300901dfe9275fd84e0b7763af1f8443ae62e)
+  Woodwinds/Oboe/Sus/Oboe_Sus_F3_v3_Main.wav
+hautbois/Oboe_Sus_A#3_v3_Main.wav
+  https://github.com/sgossner/VSCO-2-CE (commit 440300901dfe9275fd84e0b7763af1f8443ae62e)
+  Woodwinds/Oboe/Sus/Oboe_Sus_A#3_v3_Main.wav
+basson/PSBassoon_G2_v2_1.wav
+  https://github.com/sgossner/VSCO-2-CE (commit 440300901dfe9275fd84e0b7763af1f8443ae62e)
+  Woodwinds/Bassoon/sus/PSBassoon_G2_v2_1.wav
+basson/PSBassoon_C3_v2_1.wav
+  https://github.com/sgossner/VSCO-2-CE (commit 440300901dfe9275fd84e0b7763af1f8443ae62e)
+  Woodwinds/Bassoon/sus/PSBassoon_C3_v2_1.wav
+trompette/Sum_SHTrumpet_sus_G3_v3_rr1.wav
+  https://github.com/sgossner/VSCO-2-CE (commit 440300901dfe9275fd84e0b7763af1f8443ae62e)
+  Brass/Trumpet/sus/Sum_SHTrumpet_sus_G3_v3_rr1.wav
+trompette/Sum_SHTrumpet_sus_A#3_v3_rr1.wav
+  https://github.com/sgossner/VSCO-2-CE (commit 440300901dfe9275fd84e0b7763af1f8443ae62e)
+  Brass/Trumpet/sus/Sum_SHTrumpet_sus_A#3_v3_rr1.wav
+cor/MOHorn_sus_F2_v3_1.wav
+  https://github.com/sgossner/VSCO-2-CE (commit 440300901dfe9275fd84e0b7763af1f8443ae62e)
+  Brass/F Horn/sus/MOHorn_sus_F2_v3_1.wav
+cor/MOHorn_sus_C3_v3_1.wav
+  https://github.com/sgossner/VSCO-2-CE (commit 440300901dfe9275fd84e0b7763af1f8443ae62e)
+  Brass/F Horn/sus/MOHorn_sus_C3_v3_1.wav
+violon/LLVln_ArcoVib_G4_f.wav
+  https://github.com/sgossner/VSCO-2-CE (commit 440300901dfe9275fd84e0b7763af1f8443ae62e)
+  Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_G4_f.wav
+violon/LLVln_ArcoVib_A4_f.wav
+  https://github.com/sgossner/VSCO-2-CE (commit 440300901dfe9275fd84e0b7763af1f8443ae62e)
+  Strings/Solo Violin/Arco Vib/LLVln_ArcoVib_A4_f.wav
+violoncelle/susvib_D2_v3_1.wav
+  https://github.com/sgossner/VSCO-2-CE (commit 440300901dfe9275fd84e0b7763af1f8443ae62e)
+  Strings/Cello Section/susvib/susvib_D2_v3_1.wav
+violoncelle/susvib_A2_v3_1.wav
+  https://github.com/sgossner/VSCO-2-CE (commit 440300901dfe9275fd84e0b7763af1f8443ae62e)
+  Strings/Cello Section/susvib/susvib_A2_v3_1.wav
+saxophone/BrettTenor_NV_Main_C3_vl3_rr1.wav
+  https://github.com/sgossner/VCSL (commit c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e)
+  Aerophones/Reed Aerophones/Tenor Saxophone/Non-Vibrato/BrettTenor_NV_Main_C3_vl3_rr1.wav
+saxophone/BrettTenor_NV_Main_E3_vl3_rr1.wav
+  https://github.com/sgossner/VCSL (commit c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e)
+  Aerophones/Reed Aerophones/Tenor Saxophone/Non-Vibrato/BrettTenor_NV_Main_E3_vl3_rr1.wav
+vibraphone/Vibes_soft_G3_v2_rr1_Main.wav
+  https://github.com/sgossner/VCSL (commit c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e)
+  Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_G3_v2_rr1_Main.wav
+vibraphone/Vibes_soft_B3_v2_rr1_Main.wav
+  https://github.com/sgossner/VCSL (commit c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e)
+  Idiophones/Struck Idiophones/Vibraphone/Soft Mallets/Vibes_soft_B3_v2_rr1_Main.wav
+xylophone/Xylo_Medium_G3_ff_01_far.wav
+  https://github.com/sgossner/VCSL (commit c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e)
+  Idiophones/Struck Idiophones/Xylophone/Medium Mallets/Xylo_Medium_G3_ff_01_far.wav
+xylophone/Xylo_Medium_C4_ff_01_far.wav
+  https://github.com/sgossner/VCSL (commit c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e)
+  Idiophones/Struck Idiophones/Xylophone/Medium Mallets/Xylo_Medium_C4_ff_01_far.wav
+harpe/KSHarp_A2_mf1.wav
+  https://github.com/sgossner/VCSL (commit c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e)
+  Chordophones/Composite Chordophones/Concert Harp/KSHarp_A2_mf1.wav
+harpe/KSHarp_E3_mf1.wav
+  https://github.com/sgossner/VCSL (commit c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e)
+  Chordophones/Composite Chordophones/Concert Harp/KSHarp_E3_mf1.wav
+trombone/tenortbn_sus_A#1_v2_1.wav
+  https://github.com/sgossner/VSCO-2-CE (commit 440300901dfe9275fd84e0b7763af1f8443ae62e)
+  Brass/Tenor Trombone/sus/tenortbn_sus_A#1_v2_1.wav
+trombone/tenortbn_sus_F2_v2_1.wav
+  https://github.com/sgossner/VSCO-2-CE (commit 440300901dfe9275fd84e0b7763af1f8443ae62e)
+  Brass/Tenor Trombone/sus/tenortbn_sus_F2_v2_1.wav
+tuba/Tuba3_sus_F1_v2_rr1_Mid.wav
+  https://github.com/sgossner/VSCO-2-CE (commit 440300901dfe9275fd84e0b7763af1f8443ae62e)
+  Brass/Tuba/sus/Tuba3_sus_F1_v2_rr1_Mid.wav
+tuba/Tuba3_sus_A#1_v2_rr1_Mid.wav
+  https://github.com/sgossner/VSCO-2-CE (commit 440300901dfe9275fd84e0b7763af1f8443ae62e)
+  Brass/Tuba/sus/Tuba3_sus_A#1_v2_rr1_Mid.wav
+contrebasse/BKCtbss_SusNV_E1_v3_rr1.wav
+  https://github.com/sgossner/VSCO-2-CE (commit 440300901dfe9275fd84e0b7763af1f8443ae62e)
+  Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_E1_v3_rr1.wav
+contrebasse/BKCtbss_SusNV_A1_v3_rr1.wav
+  https://github.com/sgossner/VSCO-2-CE (commit 440300901dfe9275fd84e0b7763af1f8443ae62e)
+  Strings/Solo Contrabass/SusNV/BKCtbss_SusNV_A1_v3_rr1.wav
+flute-a-bec/AltRecorder_Sus_C4_rr1_Main.wav
+  https://github.com/sgossner/VCSL (commit c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e)
+  Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/Sustain/AltRecorder_Sus_C4_rr1_Main.wav
+flute-a-bec/AltRecorder_Sus_F#4_rr1_Main.wav
+  https://github.com/sgossner/VCSL (commit c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e)
+  Aerophones/Edge-blown Aerophones/Baroque Alto Recorder/Sustain/AltRecorder_Sus_F#4_rr1_Main.wav
+harmonica/Hohner-Special20_Normal_C4.wav
+  https://github.com/sgossner/VCSL (commit c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e)
+  Aerophones/Free Aerophones/Harmonica-Hohner-Special20-C/Sustains/Normal/Hohner-Special20_Normal_C4.wav
+harmonica/Hohner-Special20_Normal_E4.wav
+  https://github.com/sgossner/VCSL (commit c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e)
+  Aerophones/Free Aerophones/Harmonica-Hohner-Special20-C/Sustains/Normal/Hohner-Special20_Normal_E4.wav
+flute/LDFlute_susNV_A3_v3_1.wav
+  https://github.com/sgossner/VSCO-2-CE (commit 440300901dfe9275fd84e0b7763af1f8443ae62e)
+  Woodwinds/Flute/susNV/LDFlute_susNV_A3_v3_1.wav
+flute/LDFlute_susNV_E4_v3_1.wav
+  https://github.com/sgossner/VSCO-2-CE (commit 440300901dfe9275fd84e0b7763af1f8443ae62e)
+  Woodwinds/Flute/susNV/LDFlute_susNV_E4_v3_1.wav
+clarinette/DCClar_susLong_D3_v3_rr1_sum.wav
+  https://github.com/sgossner/VSCO-2-CE (commit 440300901dfe9275fd84e0b7763af1f8443ae62e)
+  Woodwinds/Clarinet/susLong/DCClar_susLong_D3_v3_rr1_sum.wav
+clarinette/DCClar_susLong_F3_v3_rr1_sum.wav
+  https://github.com/sgossner/VSCO-2-CE (commit 440300901dfe9275fd84e0b7763af1f8443ae62e)
+  Woodwinds/Clarinet/susLong/DCClar_susLong_F3_v3_rr1_sum.wav

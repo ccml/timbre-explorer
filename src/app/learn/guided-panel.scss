@@ -1,0 +1,105 @@
+section {
+  display: grid;
+  gap: 10px;
+  padding: 12px;
+  background: var(--panel);
+  border: 1px solid var(--accent);
+  border-radius: 8px;
+}
+
+.top,
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+h2 {
+  margin: 0 auto 0 0;
+  font-size: 17px;
+
+  /* Reçoit le focus à chaque étape, sans être un bouton. */
+  &:focus {
+    outline: none;
+  }
+}
+
+ol {
+  display: flex;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  button {
+    min-width: 36px;
+    padding: 4px;
+  }
+}
+
+.texts {
+  display: grid;
+  gap: 10px 24px;
+
+  @media (min-width: 900px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+p {
+  margin: 0;
+}
+
+.task {
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+/* L'explication occupe sa place d'avance : son arrivée ne doit pas déplacer les
+   barres pendant qu'on les règle. */
+.why {
+  display: grid;
+  padding-left: 12px;
+  border-left: 3px solid var(--line);
+
+  > p {
+    grid-area: 1 / 1;
+  }
+}
+
+/* Place pour un verdict de trois lignes. */
+.tall {
+  min-height: 4.2em;
+}
+
+small {
+  color: inherit;
+  opacity: 0.8;
+}
+
+.sizer {
+  visibility: hidden;
+}
+
+.pending {
+  color: var(--muted);
+}
+
+.nav {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.main {
+  border-color: var(--accent);
+}
+
+[aria-pressed='true'],
+[aria-current],
+.ready {
+  color: var(--background);
+  background: var(--accent);
+  font-weight: 600;
+}

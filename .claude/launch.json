@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "timbreexplorer",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["start"],
+      "port": 4220
+    },
+    {
+      "name": "timbreexplorer-prod",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "4320", "-d", "dist/timbreexplorer/browser"],
+      "port": 4320
+    }
+  ]
+}

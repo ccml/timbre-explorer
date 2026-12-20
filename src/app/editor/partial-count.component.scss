@@ -1,0 +1,31 @@
+:host {
+  display: flex;
+  gap: 4px;
+}
+
+button {
+  min-width: 36px;
+  padding: 4px;
+}
+
+input {
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  /* Les boutons voisins remplacent les petites flèches du navigateur. */
+  appearance: textfield;
+
+  &::-webkit-inner-spin-button,
+  &::-webkit-outer-spin-button {
+    appearance: none;
+    margin: 0;
+  }
+}

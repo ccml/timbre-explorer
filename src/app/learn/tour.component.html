@@ -1,0 +1,79 @@
+<section aria-labelledby="tour-title">
+  <div class="top">
+    <h2 id="tour-title" #heading tabindex="-1">{{ index() + 1 }}. {{ lesson().title }}</h2>
+    <ol aria-label="Étapes du parcours">
+      @for (step of tour.lessons; track step.id) {
+        <li>
+          <button
+            type="button"
+            [attr.aria-current]="$index === index() ? 'step' : null"
+            [attr.aria-label]="'Étape ' + ($index + 1) + ' : ' + step.title"
+            [title]="step.title"
+            (click)="tour.goTo($index)"
+          >
+            {{ $index + 1 }}
+          </button>
+        </li>
+      }
+    </ol>
+    <button type="button" title="Votre timbre vous attend tel quel" (click)="tour.quit()">
+      Quitter
+    </button>
+  </div>
+
+  <div class="texts">
+    <div>
+      <p><app-rich-text [source]="lesson().intro" /></p>
+      <p class="task">{{ lesson().task }}</p>
+    </div>
+    <div class="why">
+      <p class="sizer" aria-hidden="true">{{ plainExplanation() }}</p>
+      <p role="status">
+        @if (tour.done()) {
+          <app-rich-text [source]="lesson().explanation" />
+        } @else {
+          <span class="pending">L’explication s’affichera ici, une fois l’essai fait.</span>
+        }
+      </p>
+    </div>
+  </div>
+
+  <div class="actions">
+    @if (lesson().edit === 'bars') {
+      <button
+        type="button"
+        class="main"
+        [attr.aria-pressed]="tour.playing() === HELD"
+        (click)="tour.toggleHeld()"
+      >
+        Tenir la note
+      </button>
+    } @else if (lesson().edit) {
+      <button
+        type="button"
+        class="main"
+        [attr.aria-pressed]="tour.playing() === 'version'"
+        (click)="tour.listenToVersion()"
+      >
+        Rejouer la note
+      </button>
+    }
+    @for (sound of lesson().sounds; track sound.id) {
+      <button
+        type="button"
+        [attr.aria-pressed]="tour.playing() === sound.id"
+        (click)="tour.listen(sound)"
+      >
+        {{ sound.label }}
+      </button>
+    }
+    <span class="nav">
+      <button type="button" [disabled]="index() === 0" (click)="tour.goTo(index() - 1)">
+        Précédent
+      </button>
+      <button type="button" [class.ready]="tour.done()" (click)="next()">
+        {{ last() ? 'Terminer' : 'Suivant' }}
+      </button>
+    </span>
+  </div>
+</section>

@@ -1,0 +1,133 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.bars {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: ns-resize;
+  background: repeating-linear-gradient(
+    to bottom,
+    var(--line) 0 1px,
+    transparent 1px calc(100% / var(--divisions))
+  );
+  border-bottom: 1px solid var(--muted);
+}
+
+.bar {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+
+  &:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: -2px;
+  }
+}
+
+.fill {
+  position: absolute;
+  left: 12%;
+  width: 76%;
+  background: var(--accent);
+  border-radius: 3px 3px 0 0;
+  pointer-events: none;
+
+  /* Barre partant du milieu : visible même à × 1. */
+  &.centered {
+    min-height: 3px;
+    border-radius: 2px;
+  }
+}
+
+/* Niveau visé : un trait plus large que la barre, lisible dessus comme dessous. */
+.target {
+  position: absolute;
+  left: 2%;
+  width: 96%;
+  height: 4px;
+  margin-bottom: -2px;
+  box-sizing: border-box;
+  background: var(--text);
+  border: 1px solid var(--background);
+  pointer-events: none;
+}
+
+/* Changement venu d'un bouton : on voit les barres se déplacer. */
+:host(.gliding) .fill {
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      bottom 0.5s ease-out,
+      height 0.5s ease-out;
+  }
+}
+
+/* Partiel muet : son réglage est conservé mais ne s'entend pas. */
+.muted .fill {
+  opacity: 0.3;
+}
+
+.labels {
+  position: relative;
+  display: flex;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+
+  button {
+    flex: 1;
+    min-width: 0;
+    min-height: 24px;
+    padding: 0;
+    overflow: visible;
+    font-size: inherit;
+    white-space: nowrap;
+    color: inherit;
+    background: none;
+    border-radius: 4px;
+
+    &:disabled {
+      opacity: 1;
+    }
+
+    &:focus-visible {
+      outline-offset: -2px;
+    }
+  }
+
+  /* « 12,5 » sous une barre étroite. */
+  .long {
+    font-size: 9px;
+  }
+
+  input {
+    --half: 34px;
+    position: absolute;
+    top: -4px;
+    left: clamp(0px, var(--center) - var(--half), 100% - 2 * var(--half));
+    box-sizing: border-box;
+    width: calc(2 * var(--half));
+    height: 32px;
+    padding: 0 4px;
+    /* En dessous de 16px, iOS agrandit la page à la saisie. */
+    font:
+      16px system-ui,
+      sans-serif;
+    text-align: center;
+    color: var(--text);
+    background: var(--background);
+    border: 2px solid var(--accent);
+    border-radius: 6px;
+  }
+
+  .selected {
+    color: var(--text);
+    font-weight: 700;
+  }
+}

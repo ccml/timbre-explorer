@@ -1,0 +1,87 @@
+<section aria-labelledby="challenge-title">
+  <div class="top">
+    <h2 id="challenge-title" #heading tabindex="-1">Défi : retrouvez le timbre</h2>
+    <ol aria-label="Niveaux du défi">
+      @for (level of challenge.levels; track level.id) {
+        <li>
+          <button
+            type="button"
+            [attr.aria-current]="level === challenge.level() ? 'true' : null"
+            [title]="'Meilleur score : ' + (challenge.best()[level.id] ?? 'aucun')"
+            (click)="challenge.start(level)"
+          >
+            {{ level.label }}
+            @if (challenge.best()[level.id]; as best) {
+              <small>{{ best }}</small>
+            }
+          </button>
+        </li>
+      }
+    </ol>
+    <button type="button" title="Votre timbre vous attend tel quel" (click)="challenge.quit()">
+      Quitter
+    </button>
+  </div>
+
+  <div class="texts">
+    <div>
+      <p>
+        @if (challenge.level().instrument) {
+          Un instrument se cache ici, réduit à ses {{ challenge.level().partials }} premiers
+          partiels.
+        } @else {
+          Un son mystère est fait de {{ challenge.level().partials }} partiels au plus.
+        }
+        Seul leur dosage compte, pas le volume.
+      </p>
+      <p class="task">Écoutez-le, puis réglez les barres pour que votre version sonne pareil.</p>
+    </div>
+    <div class="why tall">
+      <p role="status">
+        @if (challenge.result(); as result) {
+          <strong>{{ result.score }} / 100.</strong> {{ verdict() }}
+          @if (challenge.level().instrument) {
+            C’était : {{ result.name }}.
+          }
+          Les traits clairs montrent la recette du mystère.
+        } @else if (hintText()) {
+          {{ hintText() }}
+        } @else {
+          <span class="pending"
+            >Commencez par les premières barres. Un indice coûte {{ hintCost }} points.</span
+          >
+        }
+      </p>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button
+      type="button"
+      class="main"
+      [attr.aria-pressed]="playing() === MYSTERY"
+      (click)="challenge.listen('mystery')"
+    >
+      Mystère
+    </button>
+    <button
+      type="button"
+      [attr.aria-pressed]="playing() === VERSION"
+      (click)="challenge.listen('version')"
+    >
+      Ma version
+    </button>
+    <button type="button" (click)="challenge.listen('both')">L’un puis l’autre</button>
+    <button type="button" [attr.aria-pressed]="playing() === HELD" (click)="challenge.toggleHeld()">
+      Tenir ma note
+    </button>
+    <span class="nav">
+      @if (challenge.result()) {
+        <button type="button" class="ready" (click)="challenge.start()">Nouveau mystère</button>
+      } @else {
+        <button type="button" (click)="challenge.askHint()">Indice</button>
+        <button type="button" class="main" (click)="challenge.submit()">Valider</button>
+      }
+    </span>
+  </div>
+</section>

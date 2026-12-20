@@ -1,0 +1,16 @@
+:host,
+div {
+  display: grid;
+  gap: 8px;
+}
+
+p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+strong {
+  margin-right: 4px;
+  color: var(--text);
+}

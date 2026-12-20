@@ -1,0 +1,233 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) calc(16px + env(safe-area-inset-right, 0px))
+    calc(12px + env(safe-area-inset-bottom, 0px)) calc(16px + env(safe-area-inset-left, 0px));
+}
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+
+  label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+select {
+  max-width: 240px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 20px;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.state {
+  min-width: 4em;
+  color: var(--muted);
+}
+
+.volume {
+  margin-left: auto;
+
+  input {
+    width: 120px;
+    accent-color: var(--accent);
+  }
+}
+
+.notice {
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+}
+
+.compare {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+
+  .hint {
+    margin: 0;
+  }
+}
+
+// À côté des boutons s'il y a la place, sinon en dessous.
+.message {
+  flex: 1 1 220px;
+}
+
+main {
+  flex: 1;
+  display: grid;
+  gap: 12px;
+  grid-template-rows: minmax(224px, 2fr) minmax(102px, 1fr) auto;
+}
+
+section {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 12px;
+  background: var(--panel);
+  border-radius: 8px;
+}
+
+app-partial-bars,
+app-waveform-view {
+  flex: 1 1 0;
+  min-height: 0;
+}
+
+.title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.params {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+
+  .envelope & {
+    margin-bottom: 8px;
+  }
+}
+
+// Tient sur la ligne du titre, même sur tablette.
+.title .params button {
+  padding-inline: 8px;
+}
+
+[aria-pressed='true'] {
+  color: var(--background);
+  background: var(--accent);
+  font-weight: 600;
+}
+
+.about {
+  align-self: center;
+  margin-left: 8px;
+}
+
+.discover {
+  border-color: var(--accent);
+}
+
+.hint {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.octave app-midi-status {
+  flex: 1;
+}
+
+.octave {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: var(--muted);
+
+  button {
+    min-width: 36px;
+  }
+}
+
+app-piano-keyboard {
+  height: 130px;
+
+  // Tablette, en paysage ou en portrait : tout doit tenir sans défiler.
+  @media (max-height: 780px), (max-width: 899px) {
+    height: 96px;
+  }
+}
+
+@media (max-width: 899px) {
+  // Pas de forme d'onde entre les barres et les réglages.
+  .tour:has(.envelope) {
+    grid-template-rows: minmax(224px, 1fr) auto;
+  }
+}
+
+@media (min-width: 900px) {
+  main {
+    grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
+    grid-template-rows: minmax(110px, 1fr) auto;
+  }
+
+  .partials {
+    grid-row: 1 / 3;
+  }
+
+  // Une seule section à droite : elle prend toute la hauteur.
+  .tour > :not(.partials) {
+    grid-row: 1 / 3;
+  }
+}
+
+// Écrans bas ou étroits : on resserre pour que tout tienne sans défiler.
+@media (max-height: 780px), (max-width: 899px) {
+  .shell,
+  main {
+    gap: 8px;
+  }
+}
+
+@media (max-height: 780px) and (min-width: 900px) {
+  main {
+    grid-template-rows: minmax(90px, 1fr) auto;
+  }
+}
+
+@media (max-width: 899px) {
+  main {
+    grid-template-rows: minmax(204px, 2fr) minmax(102px, 1fr) auto;
+  }
+}
+
+@media (max-width: 899px) {
+  // Laisse la place du bouton « Défi » sur la première ligne.
+  select {
+    max-width: 170px;
+  }
+}
+
+// Défi avant la réponse : les barres occupent toute la place.
+.tour > .partials:only-child {
+  grid-area: 1 / 1 / -1 / -1;
+}
