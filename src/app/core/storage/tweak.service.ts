@@ -4,7 +4,8 @@ import { Tweak } from '../timbre/tweaks';
 import { TimbreStore } from './timbre-store.service';
 
 interface Step {
-  readonly tweak: Tweak;
+  /** Ce qui a été fait, et pourquoi le son change. */
+  readonly explanation: string;
   readonly before: Timbre;
   readonly after: Timbre;
 }
@@ -27,7 +28,7 @@ export class TweakService {
     }
     return step.before === step.after
       ? 'Je ne peux pas aller plus loin dans ce sens avec ce timbre.'
-      : step.tweak.explanation;
+      : step.explanation;
   });
   readonly canUndo = computed(
     () => this.last() !== undefined && this.steps().some((s) => s.before !== s.after),
@@ -35,10 +36,15 @@ export class TweakService {
 
   apply(tweak: Tweak): void {
     const before = this.store.timbre();
-    const after = tweak.apply(before);
+    this.replace(tweak.apply(before), tweak.explanation);
+  }
+
+  /** Remplace le timbre par un autre, annulable comme une transformation. */
+  replace(after: Timbre, explanation: string): void {
+    const before = this.store.timbre();
     // Les essais restés sans effet n'ont pas à être annulés.
     const kept = this.last() ? this.steps().filter((s) => s.before !== s.after) : [];
-    this.steps.set([...kept, { tweak, before, after }]);
+    this.steps.set([...kept, { explanation, before, after }]);
     if (after !== before) {
       this.store.replaceTimbre(after);
     }

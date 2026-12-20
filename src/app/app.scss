@@ -109,6 +109,36 @@ h2 {
   }
 }
 
+.morph {
+  input[type='range'] {
+    flex: 1 1 140px;
+    min-width: 100px;
+  }
+
+  .end {
+    color: var(--muted);
+  }
+
+  .percent {
+    min-width: 3.5em;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.aspects {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin-left: auto;
+
+  label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+}
+
 // À côté des boutons s'il y a la place, sinon en dessous.
 .message {
   flex: 1 1 220px;

@@ -44,6 +44,11 @@ export const GLOSSARY = {
     definition:
       'Les partiels au fil du temps : chacun trace un trait horizontal à sa fréquence, plus clair quand il est fort. On le voit apparaître puis s’éteindre.',
   },
+  morphing: {
+    title: 'Morphing',
+    definition:
+      'Passage progressif d’un timbre à un autre : chaque partiel glisse de son niveau dans le premier à son niveau dans le second. On cherche le moment où l’oreille bascule d’un instrument à l’autre.',
+  },
 } as const satisfies Record<string, Term>;
 
 export type TermKey = keyof typeof GLOSSARY;

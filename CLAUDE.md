@@ -61,9 +61,15 @@ Décidé :
   niveaux des partiels, de 3 partiels à un instrument. Le score ignore le volume ; la
   forme d'onde reste cachée jusqu'à la réponse.
 
+- Morphing (`timbre/morph.ts`, `morph/morph.service.ts`) : un curseur va de votre
+  timbre à un timbre choisi, dans le bac à sable. Chaque réglage glisse sur l'échelle
+  de son curseur (décibels, durées et fréquences en proportions) ; les partiels sont
+  associés par rang, ceux en trop apparaissent ou s'effacent. Niveaux, fréquences,
+  enveloppes et bruit se cochent un à un. Écoute du départ, du mélange, de l'arrivée,
+  balayage d'une note tenue ; « Garder » est annulable comme « Rendre plus ».
+
 Pistes **à confirmer avec l'utilisateur** avant de les développer :
 
-- Morphing entre deux timbres.
 - Bibliothèque locale de timbres, export WAV et export/import du timbre en JSON.
 
 ## Vocabulaire
@@ -116,6 +122,7 @@ src/app/
     import/       Fichier audio ou micro -> timbre : décodage, Web Worker d'analyse
     audio/        AudioEngine : AudioContext unique, volume, limiteur
     lessons/      Parcours « Découvrir » : étapes, lexique ; défi : tirage et score
+    morph/        Morphing : curseur, écoute, balayage, « Garder »
     storage/      TimbreStore (timbre en cours, signals) et brouillon IndexedDB
     input/        Sources de notes (pointeur, clavier d'ordinateur) et pédale
     midi/         Web MIDI : accès, claviers branchés, décodage des messages
@@ -143,7 +150,7 @@ public/worklets/  Processeurs AudioWorklet (JavaScript)
   connaît pas les facteurs.
 - Un nouveau réglage par partiel se déclare dans `timbre/partial-params.ts` ;
   `PartialBars` l'affiche sans modification.
-- Le parcours et le défi travaillent dans le **bac à sable** de `TimbreStore`
+- Le parcours, le défi et le morphing travaillent dans le **bac à sable** de `TimbreStore`
   (`openSandbox`) : rien n'y est enregistré, le timbre de l'utilisateur est rendu
   intact. Une étape se déclare dans `lessons/lessons.ts` ; ce que son texte affirme
   du son est vérifié avec le vrai processeur (`lessons.spec.ts`).

@@ -37,3 +37,27 @@ export function withRatio(timbre: Timbre, index: number, ratio: number): Timbre 
     ? withPartial(timbre, index, { ...partial, ratio: clamp(ratio, MIN_RATIO, MAX_RATIO) })
     : timbre;
 }
+
+/** Largeur d'un chiffre, en fraction de la taille du texte (chiffres à chasse fixe). */
+const DIGIT_EM = 0.62;
+
+/** Largeur estimée d'un nombre sous les barres, en pixels. */
+export const labelWidth = (label: string, fontSize: number): number =>
+  label.length * fontSize * DIGIT_EM;
+
+/**
+ * Montre un nombre sur `step` sous les barres, le plus petit pas qui évite tout
+ * chevauchement : chaque nombre est centré sous sa barre, de largeur `slot`.
+ */
+export function labelStep(widths: readonly number[], slot: number, gap = 4): number {
+  for (let step = 1; step < widths.length; step *= 2) {
+    let fits = true;
+    for (let i = step; i < widths.length && fits; i += step) {
+      fits = (widths[i] + widths[i - step]) / 2 + gap <= slot * step;
+    }
+    if (fits) {
+      return step;
+    }
+  }
+  return Math.max(1, widths.length);
+}

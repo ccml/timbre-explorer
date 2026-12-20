@@ -106,6 +106,20 @@
     font-size: 9px;
   }
 
+  /* Nombre sauté faute de place : il revient au survol, au clavier, ou choisi. */
+  .quiet {
+    color: transparent;
+  }
+
+  .quiet:hover,
+  .quiet:focus-visible,
+  .quiet.selected {
+    position: relative;
+    z-index: 1;
+    color: var(--text);
+    background: var(--panel);
+  }
+
   input {
     --half: 34px;
     position: absolute;

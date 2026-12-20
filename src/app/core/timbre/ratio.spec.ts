@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { PRESETS } from './presets';
 import { MAX_RATIO, MIN_RATIO, limitRatio, parseRatio, ratioLabel, withRatio } from './ratio';
+import { labelStep, labelWidth } from './ratio';
 import { MAX_PARTIALS, parseTimbre, sameSound, withPartialCount } from './timbre';
 import { SIMPLE_FLUTE } from './timbres.testing';
 
@@ -57,5 +58,21 @@ describe('fréquence des partiels', () => {
     const full = withPartialCount(withRatio(flute, 23, MAX_RATIO), MAX_PARTIALS).timbre;
     expect(Math.max(...full.partials.map((p) => p.ratio))).toBeLessThan(80);
     expect(parseTimbre(full)).toEqual(full);
+  });
+});
+
+describe('labelStep', () => {
+  it('montre tous les nombres quand ils tiennent', () => {
+    expect(labelStep([7, 7, 7], 20)).toBe(1);
+  });
+
+  it('en saute un sur deux, puis sur quatre, quand ils se chevaucheraient', () => {
+    // 32 nombres de 20 px sous des barres de 14 px : 20 + 4 > 14, mais pas > 28.
+    expect(labelStep(Array(32).fill(20), 14)).toBe(2);
+    expect(labelStep(Array(32).fill(40), 14)).toBe(4);
+  });
+
+  it('estime la largeur d’après le nombre de caractères', () => {
+    expect(labelWidth('10,4', 10)).toBeCloseTo(24.8, 6);
   });
 });

@@ -1,9 +1,12 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   ElementRef,
+  afterNextRender,
   computed,
   effect,
+  inject,
   input,
   model,
   output,
@@ -12,7 +15,14 @@ import {
   viewChildren,
 } from '@angular/core';
 import { PartialParam } from '../core/timbre/partial-params';
-import { formatRatio, limitRatio, parseRatio, ratioLabel } from '../core/timbre/ratio';
+import {
+  formatRatio,
+  labelStep,
+  labelWidth,
+  limitRatio,
+  parseRatio,
+  ratioLabel,
+} from '../core/timbre/ratio';
 import { Partial } from '../core/timbre/timbre';
 
 export interface PartialChange {
@@ -32,6 +42,10 @@ const SNAP = 0.02;
 /** Pas des flèches dans le champ de fréquence, seules puis avec Page ↑/↓. */
 const RATIO_STEP = 0.01;
 const RATIO_PAGE_STEP = 1;
+
+/** Tailles des nombres sous les barres, en pixels : les mêmes que dans le SCSS. */
+const FONT = 11;
+const SMALL_FONT = 9;
 
 /**
  * Une barre par partiel, pour le réglage choisi. On tire une barre, ou on
@@ -81,13 +95,14 @@ const RATIO_PAGE_STEP = 1;
         </div>
       }
     </div>
-    <div class="labels">
+    <div class="labels" #labelRow>
       @for (bar of bars(); track $index) {
         <button
           #label
           type="button"
           [class.selected]="$index === current()"
-          [class.long]="bar.label.length > 3 && bars().length > 12"
+          [class.long]="long(bar.label)"
+          [class.quiet]="$index % step() !== 0"
           [disabled]="!ratioEditable()"
           [tabindex]="$index === current() ? 0 : -1"
           [attr.aria-label]="'Fréquence du partiel ' + ($index + 1) + ' : × ' + bar.ratio"
@@ -133,6 +148,23 @@ export class PartialBarsComponent {
     Math.min(this.selected(), this.partials().length - 1),
   );
   private readonly labels = viewChildren<ElementRef<HTMLElement>>('label');
+  private readonly labelRow = viewChild.required<ElementRef<HTMLElement>>('labelRow');
+  private readonly rowWidth = signal(0);
+  /**
+   * Un nombre sur `step` est écrit, pour qu'ils ne se chevauchent pas ; les autres
+   * apparaissent au survol, au clavier ou quand leur barre est choisie.
+   */
+  protected readonly step = computed(() => {
+    const count = this.partials().length;
+    const width = this.rowWidth();
+    if (width === 0) {
+      return 1;
+    }
+    const widths = this.bars().map(({ label }) =>
+      labelWidth(label, this.long(label) ? SMALL_FONT : FONT),
+    );
+    return labelStep(widths, width / count);
+  });
   private readonly field = viewChild<ElementRef<HTMLInputElement>>('field');
   /** Fréquence en cours de saisie ; `text` et `ratio` sont ceux de l'ouverture. */
   protected readonly editing = signal<
@@ -165,6 +197,18 @@ export class PartialBarsComponent {
 
   constructor() {
     effect(() => this.field()?.nativeElement.select());
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      const row = this.labelRow().nativeElement;
+      const observer = new ResizeObserver(() => this.rowWidth.set(row.clientWidth));
+      observer.observe(row);
+      destroyRef.onDestroy(() => observer.disconnect());
+    });
+  }
+
+  /** « 12,5 » sous une barre étroite : en plus petit. */
+  protected long(label: string): boolean {
+    return label.length > 3 && this.partials().length > 12;
   }
 
   protected edit(index: number): void {

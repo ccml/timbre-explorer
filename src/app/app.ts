@@ -18,6 +18,8 @@ import { ComputerKeyboardService } from './core/input/computer-keyboard.service'
 import { PerformanceService } from './core/input/performance.service';
 import { ChallengeService } from './core/lessons/challenge.service';
 import { TourService } from './core/lessons/tour.service';
+import { MorphService } from './core/morph/morph.service';
+import { MORPH_ASPECTS } from './core/timbre/morph';
 import { AppUpdateService } from './core/pwa/app-update.service';
 import { IMPORTED_ID } from './core/storage/draft-repository';
 import { TweakService } from './core/storage/tweak.service';
@@ -72,6 +74,10 @@ export class App {
   private readonly player = inject(NotePlayer);
   protected readonly tour = inject(TourService);
   protected readonly challenge = inject(ChallengeService);
+  /** Pendant le morphing, l'éditeur montre le mélange sans le laisser modifier. */
+  protected readonly morph = inject(MorphService);
+  protected readonly morphAspects = MORPH_ASPECTS;
+  protected readonly morphPercent = computed(() => Math.round(this.morph.position() * 100));
   /** Parcours ou défi : l'éditeur ne montre que l'utile. */
   protected readonly guided = computed(
     () => this.tour.lesson() !== undefined || this.challenge.active(),
@@ -125,6 +131,9 @@ export class App {
   });
   protected readonly barsLocked = computed(() => {
     const lesson = this.tour.lesson();
+    if (this.morph.active()) {
+      return true;
+    }
     return lesson ? lesson.edit !== 'bars' : this.challenge.result() !== undefined;
   });
   /** Touches allumées : notes jouées, et celle du parcours ou du défi. */
@@ -135,8 +144,9 @@ export class App {
   );
   private readonly discover = viewChild<ElementRef<HTMLElement>>('discover');
   private readonly dare = viewChild<ElementRef<HTMLElement>>('dare');
-  /** Bouton qui a ouvert le parcours ou le défi en cours. */
-  private opener?: 'discover' | 'dare';
+  private readonly mix = viewChild<ElementRef<HTMLElement>>('mix');
+  /** Bouton qui a ouvert le parcours, le défi ou le morphing en cours. */
+  private opener?: 'discover' | 'dare' | 'mix';
 
   protected readonly selectedPartial = signal(0);
   /** Partiel sélectionné, dont l'enveloppe est comparée à l'enveloppe globale. */
@@ -150,16 +160,29 @@ export class App {
   });
 
   constructor() {
-    // À la sortie du parcours ou du défi, le clavier repart du bouton qui l'a ouvert.
+    // À la sortie du parcours, du défi ou du morphing, le clavier repart du bouton qui l'a ouvert.
     afterRenderEffect(() => {
-      const buttons = { discover: this.discover(), dare: this.dare() };
-      if (this.guided()) {
+      const buttons = { discover: this.discover(), dare: this.dare(), mix: this.mix() };
+      if (this.morph.active()) {
+        this.opener = 'mix';
+      } else if (this.guided()) {
         this.opener = this.challenge.active() ? 'dare' : 'discover';
       } else if (this.opener) {
         buttons[this.opener]?.nativeElement.focus();
         this.opener = undefined;
       }
     });
+  }
+
+  protected onMorph(event: Event): void {
+    this.morph.setPosition(Number((event.target as HTMLInputElement).value) / 100);
+  }
+
+  protected onMorphTarget(event: Event): void {
+    const select = event.target as HTMLSelectElement;
+    this.morph.setTarget(select.value);
+    // Rend les lettres au clavier musical.
+    select.blur();
   }
 
   protected onPreset(event: Event): void {

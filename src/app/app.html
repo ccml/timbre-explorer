@@ -1,7 +1,7 @@
 <div class="shell">
   <header>
     <h1>TimbreExplorer</h1>
-    @if (!guided()) {
+    @if (!guided() && !morph.active()) {
       <button
         #discover
         type="button"
@@ -19,6 +19,16 @@
         (click)="challenge.start()"
       >
         Défi
+      </button>
+      <button
+        #mix
+        type="button"
+        class="discover"
+        title="Passer peu à peu de votre timbre à un autre"
+        [disabled]="importer.busy() || mic.state() !== 'idle'"
+        (click)="morph.open()"
+      >
+        Morphing
       </button>
       <label>
         Timbre
@@ -130,6 +140,97 @@
     <app-tour />
   } @else if (challenge.active()) {
     <app-challenge />
+  } @else if (morph.active()) {
+    <div class="compare morph" role="group" aria-label="Morphing">
+      <strong>Morphing</strong>
+      <app-term term="morphing" />
+      <span class="end" title="Votre timbre, tel qu’il était à l’ouverture">{{
+        morph.sourceName()
+      }}</span>
+      <input
+        type="range"
+        min="0"
+        max="100"
+        step="1"
+        [value]="morphPercent()"
+        aria-label="Du timbre de départ au timbre d’arrivée"
+        [attr.aria-valuetext]="morphPercent() + ' % vers ' + morph.target().name"
+        (input)="onMorph($event)"
+      />
+      <select aria-label="Timbre d’arrivée" (change)="onMorphTarget($event)">
+        @for (family of families; track family.name) {
+          <optgroup [label]="family.name">
+            @for (preset of family.presets; track preset.id) {
+              <option [value]="preset.id" [selected]="preset.id === morph.target().id">
+                {{ preset.timbre.name }}
+              </option>
+            }
+          </optgroup>
+        }
+        @if (store.imported(); as imported) {
+          <option [value]="importedId" [selected]="morph.target().id === importedId">
+            Importé : {{ imported.name }}
+          </option>
+        }
+      </select>
+      <span class="percent" aria-hidden="true">{{ morphPercent() }} %</span>
+      <button
+        type="button"
+        title="Faire de ce mélange votre timbre ; « Annuler » le défait"
+        [disabled]="morphPercent() === 0"
+        (click)="morph.keep()"
+      >
+        Garder
+      </button>
+      <button type="button" title="Votre timbre vous attend tel quel" (click)="morph.close()">
+        Fermer
+      </button>
+    </div>
+    <div class="compare" role="group" aria-label="Écouter et choisir ce qui change">
+      <span>Écouter</span>
+      <button
+        type="button"
+        [attr.aria-pressed]="morph.playing() === 'source'"
+        (click)="morph.listen('source')"
+      >
+        Départ
+      </button>
+      <button
+        type="button"
+        [attr.aria-pressed]="morph.playing() === 'mix'"
+        (click)="morph.listen('mix')"
+      >
+        Mélange
+      </button>
+      <button
+        type="button"
+        [attr.aria-pressed]="morph.playing() === 'target'"
+        (click)="morph.listen('target')"
+      >
+        Arrivée
+      </button>
+      <button
+        type="button"
+        [attr.aria-pressed]="morph.sweeping()"
+        title="Une note tenue, qui glisse du départ à l’arrivée"
+        (click)="morph.toggleSweep()"
+      >
+        {{ morph.sweeping() ? 'Arrêter' : 'Glisser' }}
+      </button>
+      <span class="aspects" role="group" aria-label="Ce qui change">
+        Ce qui change :
+        @for (aspect of morphAspects; track aspect.key) {
+          <label>
+            <input
+              type="checkbox"
+              [checked]="morph.aspects()[aspect.key]"
+              (change)="morph.toggleAspect(aspect.key)"
+            />
+            {{ aspect.label }}
+          </label>
+        }
+      </span>
+    </div>
   } @else {
     <div class="compare" role="group" aria-label="Comparaison avec l’original">
       <span>Comparer</span>
@@ -178,7 +279,7 @@
         <div class="count">
           <h2 id="partials-title">Partiels</h2>
           <app-term term="partiel" />
-          @if (!guided()) {
+          @if (!guided() && !morph.active()) {
             <app-partial-count
               [count]="store.timbre().partials.length"
               (countChange)="onPartialCount($event)"
@@ -206,13 +307,13 @@
         [param]="shownParam()"
         [target]="challenge.result()?.target"
         [(selected)]="selectedPartial"
-        [ratioEditable]="!guided()"
+        [ratioEditable]="!guided() && !morph.active()"
         (ratioChange)="store.setPartialRatio($event.index, $event.ratio)"
         (positionChange)="store.setPartialParam(shownParam(), $event.index, $event.position)"
       />
       <p class="hint">
         {{ shownParam().hint }} En bas : fréquence, en multiple de la note{{
-          guided() ? '.' : ' (cliquez pour changer).'
+          guided() || morph.active() ? '.' : ' (cliquez pour changer).'
         }}
       </p>
     </section>
@@ -284,6 +385,7 @@
         @if (!folded()) {
           @if (shown === 'envelope') {
             <app-envelope-editor
+              [inert]="morph.active()"
               [envelope]="store.timbre().envelope"
               [partial]="selection().envelope"
               [partialRatio]="selection().ratio"
@@ -291,6 +393,7 @@
             />
           } @else {
             <app-noise-editor
+              [inert]="morph.active()"
               [noise]="store.timbre().noise"
               (noiseChange)="store.setNoise($event.param, $event.value)"
             />
