@@ -132,7 +132,8 @@ section {
 }
 
 app-partial-bars,
-app-waveform-view {
+app-waveform-view,
+app-spectrogram-view {
   flex: 1 1 0;
   min-height: 0;
 }
@@ -161,8 +162,17 @@ app-waveform-view {
   flex-wrap: wrap;
   gap: 4px;
 
-  .envelope & {
+  .envelope &,
+  .wave & {
     margin-bottom: 8px;
+  }
+
+  .folded & {
+    margin-bottom: 0;
+  }
+
+  .fold {
+    margin-left: auto;
   }
 }
 
@@ -259,6 +269,11 @@ app-piano-keyboard {
 @media (max-width: 899px) {
   main {
     grid-template-rows: minmax(204px, 2fr) minmax(102px, 1fr) auto;
+  }
+
+  // Panneau replié : le spectrogramme partage la place libérée avec les barres.
+  main:has(.envelope.folded) {
+    grid-template-rows: minmax(204px, 1fr) minmax(102px, 1fr) auto;
   }
 }
 

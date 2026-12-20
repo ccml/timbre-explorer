@@ -32,6 +32,7 @@ import { NoiseEditorComponent } from './editor/noise-editor.component';
 import { PartialBarsComponent } from './editor/partial-bars.component';
 import { PartialCountComponent } from './editor/partial-count.component';
 import { PianoKeyboardComponent } from './editor/piano-keyboard.component';
+import { SpectrogramViewComponent } from './editor/spectrogram-view.component';
 import { WaveformViewComponent } from './editor/waveform-view.component';
 import { ChallengeComponent } from './learn/challenge.component';
 import { TermComponent } from './learn/term.component';
@@ -53,6 +54,7 @@ const RATIO_FORMAT = new Intl.NumberFormat('fr', { maximumFractionDigits: 2 });
     PartialBarsComponent,
     PartialCountComponent,
     PianoKeyboardComponent,
+    SpectrogramViewComponent,
     TermComponent,
     TourComponent,
     WaveformViewComponent,
@@ -105,6 +107,16 @@ export class App {
     return lesson.edit === 'bars' ? undefined : lesson.edit;
   });
   /** La forme d'onde trahirait le mystère : on la montre avec le résultat. */
+  /** Vue choisie dans le panneau de la forme d'onde, mémorisée. */
+  protected readonly view = signal<WaveView>(readView());
+  /** Avec le spectrogramme, le panneau Enveloppe/Bruit peut se replier. */
+  protected readonly foldable = computed(
+    () => !this.guided() && this.view() === 'spectrogram' && this.shownPanel() !== undefined,
+  );
+  protected readonly panelOpen = signal(this.view() === 'wave');
+  protected readonly folded = computed(() => this.foldable() && !this.panelOpen());
+  /** Le parcours et le défi montrent la forme d'onde, dont parlent leurs textes. */
+  protected readonly shownView = computed(() => (this.guided() ? 'wave' : this.view()));
   protected readonly showWave = computed(() => {
     if (this.challenge.active()) {
       return this.challenge.result() !== undefined;
@@ -214,6 +226,23 @@ export class App {
     }
   }
 
+  protected setView(view: WaveView): void {
+    this.view.set(view);
+    // Le spectrogramme a besoin de hauteur : le panneau se replie en l'ouvrant.
+    this.panelOpen.set(view === 'wave');
+    try {
+      localStorage.setItem(VIEW_KEY, view);
+    } catch {
+      /* stockage indisponible : préférence non mémorisée */
+    }
+  }
+
+  /** Affiche l'enveloppe ou le bruit, en dépliant le panneau s'il est replié. */
+  protected showPanel(panel: 'envelope' | 'noise'): void {
+    this.panel.set(panel);
+    this.panelOpen.set(true);
+  }
+
   protected onVolume(event: Event): void {
     this.engine.setVolume((event.target as HTMLInputElement).valueAsNumber);
   }
@@ -224,5 +253,16 @@ export class App {
 
   protected release(note: number): void {
     this.performance.noteOff(note, 'pointer');
+  }
+}
+
+type WaveView = 'wave' | 'spectrogram';
+const VIEW_KEY = 'timbreexplorer.view';
+
+function readView(): WaveView {
+  try {
+    return localStorage.getItem(VIEW_KEY) === 'spectrogram' ? 'spectrogram' : 'wave';
+  } catch {
+    return 'wave';
   }
 }

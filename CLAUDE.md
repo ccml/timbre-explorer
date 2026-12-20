@@ -52,13 +52,18 @@ Décidé :
 - Boutons « Rendre plus » brillant, doux, creux, nasillard, percussif, soufflé
   (`timbre/tweaks.ts`) : ils bougent les réglages, jouent le résultat et disent
   pourquoi. À énergie égale, avec une limite, et annulables pas à pas.
+- Spectrogramme en direct de ce qu'on entend, en onglet avec la forme d'onde
+  (`dsp/spectrogram.ts`) : axe des fréquences logarithmique de 50 Hz à 12 kHz,
+  4 s visibles, la dernière note reste affichée. Le choisir replie le panneau
+  Enveloppe/Bruit (rouvert d'un clic) pour lui laisser de la hauteur. Le parcours et
+  le défi n'affichent que la forme d'onde.
 - Défi « Retrouve le timbre » : un mystère à reproduire à l'oreille en réglant les
   niveaux des partiels, de 3 partiels à un instrument. Le score ignore le volume ; la
   forme d'onde reste cachée jusqu'à la réponse.
 
 Pistes **à confirmer avec l'utilisateur** avant de les développer :
 
-- Spectrogramme ; morphing entre deux timbres.
+- Morphing entre deux timbres.
 - Bibliothèque locale de timbres, export WAV et export/import du timbre en JSON.
 
 ## Vocabulaire
@@ -115,7 +120,7 @@ src/app/
     input/        Sources de notes (pointeur, clavier d'ordinateur) et pédale
     midi/         Web MIDI : accès, claviers branchés, décodage des messages
     pwa/          Mises à jour de l'application
-  editor/         Barres de partiels, enveloppe, forme d'onde, clavier
+  editor/         Barres de partiels, enveloppe, forme d'onde, spectrogramme, clavier
   learn/          Panneaux du parcours et du défi, mots du lexique
 public/worklets/  Processeurs AudioWorklet (JavaScript)
 ```

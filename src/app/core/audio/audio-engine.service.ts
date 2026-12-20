@@ -8,6 +8,8 @@ const WORKLET_URL = 'worklets/additive-processor.js';
 const RECORDER_URL = 'worklets/recorder-processor.js';
 const VOLUME_KEY = 'timbreexplorer.volume';
 const DEFAULT_VOLUME = 0.7;
+/** Cases du spectre (la moitié de la taille de la FFT) : 11,7 Hz chacune à 48 kHz. */
+const SPECTRUM_BINS = 2048;
 /** Fondu de fin d'un enregistrement, en secondes. */
 const FADE = 0.06;
 
@@ -239,6 +241,18 @@ export class AudioEngine {
     return true;
   }
 
+  /** Copie le spectre joué, en décibels, dans `buffer` ; false si le son n'a pas démarré. */
+  readSpectrum(buffer: Float32Array<ArrayBuffer>): boolean {
+    if (this.graph?.ctx.state !== 'running') {
+      return false;
+    }
+    this.graph.analyser.getFloatFrequencyData(buffer);
+    return true;
+  }
+
+  /** Nombre de cases du spectre lu par readSpectrum. */
+  readonly spectrumBins = SPECTRUM_BINS;
+
   get sampleRate(): number {
     return this.graph?.ctx.sampleRate ?? 48000;
   }
@@ -272,7 +286,11 @@ export class AudioEngine {
       const options = { numberOfInputs: 0, outputChannelCount: [1] };
       const node = new AudioWorkletNode(ctx, 'additive-processor', options);
       const reference = new AudioWorkletNode(ctx, 'additive-processor', options);
-      const analyser = new AnalyserNode(ctx, { fftSize: 4096 });
+      // Sans lissage : le spectrogramme doit montrer un partiel s'éteindre quand il s'éteint.
+      const analyser = new AnalyserNode(ctx, {
+        fftSize: SPECTRUM_BINS * 2,
+        smoothingTimeConstant: 0,
+      });
       const volume = new GainNode(ctx, { gain: this._volume() ** 2 });
       const limiter = new DynamicsCompressorNode(ctx, {
         threshold: -9,

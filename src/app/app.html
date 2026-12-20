@@ -217,49 +217,84 @@
       </p>
     </section>
     @if (showWave()) {
-      <section class="wave" aria-labelledby="wave-title">
-        <div class="title">
-          <div class="count">
-            <h2 id="wave-title">Forme d’onde</h2>
-            <app-term term="onde" />
+      <section class="wave" aria-label="Forme d’onde et spectrogramme">
+        @if (guided()) {
+          <div class="title">
+            <div class="count">
+              <h2>Forme d’onde</h2>
+              <app-term term="onde" />
+            </div>
           </div>
-        </div>
-        <app-waveform-view />
+        } @else {
+          <div class="params" role="group" aria-label="Vue affichée">
+            <button type="button" [attr.aria-pressed]="view() === 'wave'" (click)="setView('wave')">
+              Forme d’onde
+            </button>
+            <button
+              type="button"
+              [attr.aria-pressed]="view() === 'spectrogram'"
+              (click)="setView('spectrogram')"
+            >
+              Spectrogramme
+            </button>
+            <app-term class="about" [term]="shownView() === 'wave' ? 'onde' : 'spectrogramme'" />
+          </div>
+        }
+        @if (shownView() === 'wave') {
+          <app-waveform-view />
+        } @else {
+          <app-spectrogram-view />
+        }
       </section>
     }
     @if (shownPanel(); as shown) {
-      <section class="envelope" aria-label="Enveloppe et bruit">
+      <section class="envelope" [class.folded]="folded()" aria-label="Enveloppe et bruit">
         @if (!guided()) {
           <div class="params" role="group" aria-label="Réglages affichés">
             <button
               type="button"
-              [attr.aria-pressed]="panel() === 'envelope'"
-              (click)="panel.set('envelope')"
+              [attr.aria-pressed]="!folded() && panel() === 'envelope'"
+              [attr.aria-expanded]="foldable() ? !folded() : null"
+              (click)="showPanel('envelope')"
             >
               Enveloppe
             </button>
             <button
               type="button"
-              [attr.aria-pressed]="panel() === 'noise'"
-              (click)="panel.set('noise')"
+              [attr.aria-pressed]="!folded() && panel() === 'noise'"
+              [attr.aria-expanded]="foldable() ? !folded() : null"
+              (click)="showPanel('noise')"
             >
               Bruit
             </button>
             <app-term class="about" [term]="shown === 'envelope' ? 'enveloppe' : 'bruit'" />
+            @if (foldable() && !folded()) {
+              <button
+                type="button"
+                class="fold"
+                title="Laisser la place au spectrogramme"
+                (click)="panelOpen.set(false)"
+              >
+                Replier
+              </button>
+            }
           </div>
         }
-        @if (shown === 'envelope') {
-          <app-envelope-editor
-            [envelope]="store.timbre().envelope"
-            [partial]="selection().envelope"
-            [partialRatio]="selection().ratio"
-            (envelopeChange)="store.setEnvelope($event.param, $event.value)"
-          />
-        } @else {
-          <app-noise-editor
-            [noise]="store.timbre().noise"
-            (noiseChange)="store.setNoise($event.param, $event.value)"
-          />
+        <!-- Replié, il laisse sa place au spectrogramme. -->
+        @if (!folded()) {
+          @if (shown === 'envelope') {
+            <app-envelope-editor
+              [envelope]="store.timbre().envelope"
+              [partial]="selection().envelope"
+              [partialRatio]="selection().ratio"
+              (envelopeChange)="store.setEnvelope($event.param, $event.value)"
+            />
+          } @else {
+            <app-noise-editor
+              [noise]="store.timbre().noise"
+              (noiseChange)="store.setNoise($event.param, $event.value)"
+            />
+          }
         }
       </section>
     }

@@ -39,6 +39,11 @@ export const GLOSSARY = {
     definition:
       'Le dessin de la vibration de l’air au fil du temps. Le même motif se répète à chaque période de la note.',
   },
+  spectrogramme: {
+    title: 'Spectrogramme',
+    definition:
+      'Les partiels au fil du temps : chacun trace un trait horizontal à sa fréquence, plus clair quand il est fort. On le voit apparaître puis s’éteindre.',
+  },
 } as const satisfies Record<string, Term>;
 
 export type TermKey = keyof typeof GLOSSARY;
