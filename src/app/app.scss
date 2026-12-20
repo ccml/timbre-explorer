@@ -56,6 +56,48 @@ h2 {
   border-radius: 6px;
 }
 
+.recording {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+
+  .rec {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #e5484d;
+    animation: pulse 1s ease-in-out infinite alternate;
+  }
+
+  meter {
+    width: 160px;
+  }
+
+  .time {
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+  }
+}
+
+@keyframes pulse {
+  to {
+    opacity: 0.3;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recording .dot {
+    animation: none;
+  }
+}
+
 .compare {
   display: flex;
   flex-wrap: wrap;

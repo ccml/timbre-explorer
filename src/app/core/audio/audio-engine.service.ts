@@ -5,6 +5,7 @@ import { Timbre, clamp } from '../timbre/timbre';
 import { timbreMessage } from './timbre-message';
 
 const WORKLET_URL = 'worklets/additive-processor.js';
+const RECORDER_URL = 'worklets/recorder-processor.js';
 const VOLUME_KEY = 'timbreexplorer.volume';
 const DEFAULT_VOLUME = 0.7;
 /** Fondu de fin d'un enregistrement, en secondes. */
@@ -19,11 +20,28 @@ interface Graph {
   readonly analyser: AnalyserNode;
 }
 
+/** Message de public/worklets/recorder-processor.js. */
+interface RecorderMessage {
+  readonly type: 'done';
+  readonly samples: Float32Array;
+  readonly length: number;
+}
+
 type EngineMessage =
   | { type: 'noteOn'; note: number; frequency: number; velocity: number }
   | { type: 'noteOff'; note: number }
   | { type: 'cut'; note: number }
   | { type: 'panic' };
+
+/** Enregistrement en cours depuis une entrée (micro). */
+export interface Capture {
+  readonly sampleRate: number;
+  /** Le son, rendu à l'arrêt ou quand la durée maximale est atteinte. */
+  readonly recorded: Promise<Float32Array>;
+  /** Crête actuelle de l'entrée, de 0 à 1. */
+  peak(): number;
+  stop(): void;
+}
 
 /** Enregistrement en cours de lecture. */
 export interface PlayingSample {
@@ -42,6 +60,7 @@ export class AudioEngine {
   /** Dernier timbre transmis au processeur. */
   private sent?: Timbre;
   private starting?: Promise<void>;
+  private recorderLoaded?: Promise<void>;
   /** Messages reçus pendant le chargement du processeur. */
   private queue: EngineMessage[] = [];
 
@@ -82,6 +101,51 @@ export class AudioEngine {
     await this.starting;
     await this.graph?.ctx.resume();
     return this.graph !== undefined;
+  }
+
+  /**
+   * Enregistre une entrée, au plus `seconds`. Elle n'est pas envoyée aux
+   * haut-parleurs : avec un micro, ce serait un larsen. Undefined si le son n'a
+   * pas pu démarrer.
+   */
+  async capture(stream: MediaStream, seconds: number): Promise<Capture | undefined> {
+    if (!(await this.whenReady())) {
+      return undefined;
+    }
+    const { ctx } = this.graph!;
+    this.recorderLoaded ??= ctx.audioWorklet.addModule(RECORDER_URL).catch((error: unknown) => {
+      this.recorderLoaded = undefined;
+      throw error;
+    });
+    await this.recorderLoaded;
+    const source = new MediaStreamAudioSourceNode(ctx, { mediaStream: stream });
+    const recorder = new AudioWorkletNode(ctx, 'recorder-processor', {
+      outputChannelCount: [1],
+      processorOptions: { seconds },
+    });
+    // Sortie muette : un nœud relié à la destination est sûr d'être traité.
+    const mute = new GainNode(ctx, { gain: 0 });
+    const analyser = new AnalyserNode(ctx, { fftSize: 2048 });
+    source.connect(recorder).connect(mute).connect(ctx.destination);
+    source.connect(analyser);
+    const probe = new Float32Array(analyser.fftSize);
+    const recorded = new Promise<Float32Array>((resolve) => {
+      recorder.port.onmessage = ({ data }: MessageEvent<RecorderMessage>) => {
+        source.disconnect();
+        recorder.disconnect();
+        mute.disconnect();
+        resolve(data.samples.subarray(0, data.length));
+      };
+    });
+    return {
+      sampleRate: ctx.sampleRate,
+      recorded,
+      peak: () => {
+        analyser.getFloatTimeDomainData(probe);
+        return probe.reduce((max, x) => Math.max(max, Math.abs(x)), 0);
+      },
+      stop: () => recorder.port.postMessage({ type: 'stop' }),
+    };
   }
 
   /** Joue un enregistrement, coupé en fondu après `seconds`. À appeler après whenReady(). */

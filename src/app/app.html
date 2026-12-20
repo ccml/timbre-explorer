@@ -42,12 +42,24 @@
       <button
         type="button"
         title="Un fichier audio contenant une seule note"
-        [disabled]="importer.status()?.kind === 'working'"
+        [disabled]="importer.busy() || mic.state() !== 'idle'"
         (click)="file.click()"
       >
         Importer un son
       </button>
       <input #file type="file" accept="audio/*" hidden (change)="onFile($event)" />
+      <button
+        type="button"
+        [title]="
+          mic.supported
+            ? 'Jouer une seule note devant le micro'
+            : 'Ce navigateur ne permet pas d’enregistrer ici (une connexion HTTPS est nécessaire)'
+        "
+        [disabled]="!mic.supported || importer.busy() || mic.state() !== 'idle'"
+        (click)="mic.start()"
+      >
+        Enregistrer
+      </button>
       <button type="button" [disabled]="!store.modified()" (click)="store.reset()">
         Réinitialiser
       </button>
@@ -67,6 +79,31 @@
     <button type="button" (click)="silence()">Couper le son</button>
   </header>
 
+  @if (mic.state() !== 'idle') {
+    <div class="notice recording" role="group" aria-label="Enregistrement au micro">
+      @if (mic.state() === 'asking') {
+        <span role="status">Autorisez l’accès au micro…</span>
+      } @else {
+        <span class="rec" role="status">
+          <span class="dot" aria-hidden="true"></span>
+          Enregistrement : jouez une seule note, laissez-la s’éteindre, puis arrêtez.
+        </span>
+        <meter
+          min="0"
+          max="1"
+          [value]="meterHeight()"
+          aria-label="Niveau du micro"
+          title="Niveau du micro"
+        ></meter>
+        <span class="time">{{ recordedSeconds() }} s / {{ maxSeconds }} s</span>
+        @if (mic.clipped()) {
+          <strong role="alert">Trop fort : le son sature. Éloignez-vous du micro.</strong>
+        }
+        <button type="button" (click)="mic.stop()">Arrêter</button>
+      }
+      <button type="button" (click)="mic.cancel()">Annuler</button>
+    </div>
+  }
   @if (importer.status(); as status) {
     <p class="notice" [attr.role]="status.kind === 'error' ? 'alert' : 'status'">
       {{ status.text }}

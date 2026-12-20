@@ -34,6 +34,10 @@ Décidé :
 - Import d'un fichier audio contenant **une seule note** : l'analyse en tire les
   partiels, leurs enveloppes et le bruit. Un seul timbre importé est conservé, avec le son
   d'origine (12 s au plus).
+- Enregistrement d'une note au micro (`import/microphone.service.ts`), analysé comme
+  un fichier importé : il remplace le timbre importé. 15 s au plus, arrêt à la main,
+  vu-mètre et alerte de saturation. Écho, réduction de bruit et gain automatique
+  coupés ; le micro n'est pas envoyé aux haut-parleurs (larsen).
 - Comparaison A/B pour tous les timbres : la version éditée face au son importé, ou
   au timbre de départ s'il n'y a pas d'enregistrement.
 - Trente-deux timbres fournis, rangés par famille (`presets.ts`). Vingt-deux
@@ -54,7 +58,6 @@ Décidé :
 
 Pistes **à confirmer avec l'utilisateur** avant de les développer :
 
-- Enregistrement au micro.
 - Spectrogramme ; morphing entre deux timbres.
 - Bibliothèque locale de timbres, export WAV et export/import du timbre en JSON.
 
@@ -105,7 +108,7 @@ src/app/
   core/
     timbre/       Modèle de timbre, timbres fournis — TypeScript pur
     dsp/          Analyse d'une note, niveaux en dB, forme d'onde — TypeScript pur
-    import/       Fichier audio -> timbre : décodage, Web Worker d'analyse
+    import/       Fichier audio ou micro -> timbre : décodage, Web Worker d'analyse
     audio/        AudioEngine : AudioContext unique, volume, limiteur
     lessons/      Parcours « Découvrir » : étapes, lexique ; défi : tirage et score
     storage/      TimbreStore (timbre en cours, signals) et brouillon IndexedDB
@@ -129,6 +132,8 @@ public/worklets/  Processeurs AudioWorklet (JavaScript)
 - La synthèse est dans `public/worklets/additive-processor.js` (12 voix, 32
   partiels). `MAX_PARTIALS` y est répété : le garder égal à celui de `timbre.ts`.
   Le processeur est testé par `core/audio/additive-processor.spec.ts`.
+- L'enregistrement passe par `public/worklets/recorder-processor.js`, qui réserve
+  sa mémoire d'avance et la transfère à l'arrêt (`recorder-processor.spec.ts`).
 - Le processeur reçoit des durées déjà calculées par `partialEnvelope()` : il ne
   connaît pas les facteurs.
 - Un nouveau réglage par partiel se déclare dans `timbre/partial-params.ts` ;

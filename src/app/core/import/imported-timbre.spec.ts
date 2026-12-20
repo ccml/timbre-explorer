@@ -1,13 +1,38 @@
 import { describe, expect, it } from 'vitest';
 import { noteName } from '../dsp/waveform';
 import { NEUTRAL_FACTORS, NO_NOISE, parseTimbre } from '../timbre/timbre';
-import { nameFromFile, toMono, toTimbre } from './imported-timbre';
+import {
+  FAILURE_MESSAGES,
+  microphoneError,
+  nameFromFile,
+  recordingName,
+  toMono,
+  toTimbre,
+} from './imported-timbre';
 
 describe('import d’un son', () => {
   it('nomme le timbre d’après le fichier', () => {
     expect(nameFromFile('Flûte la3.wav')).toBe('Flûte la3');
     expect(nameFromFile('.wav')).toBe('Son importé');
     expect(nameFromFile(`${'a'.repeat(80)}.mp3`)).toHaveLength(40);
+  });
+
+  it('nomme un enregistrement d’après l’heure', () => {
+    expect(recordingName(new Date(2026, 11, 20, 21, 5))).toBe('Micro 21 h 05');
+    expect(recordingName(new Date(2026, 11, 20, 9, 30))).toBe('Micro 9 h 30');
+  });
+
+  it('ne parle pas de fichier pour un enregistrement', () => {
+    for (const text of Object.values(FAILURE_MESSAGES.microphone)) {
+      expect(text).not.toMatch(/fichier/);
+    }
+  });
+
+  it('explique pourquoi le micro ne s’ouvre pas', () => {
+    expect(microphoneError('NotAllowedError', false)).toMatch(/refusé/);
+    expect(microphoneError('NotAllowedError', true)).toMatch(/serveur/);
+    expect(microphoneError('NotFoundError', false)).toMatch(/Aucun micro/);
+    expect(microphoneError(undefined, false)).toMatch(/pas pu être ouvert/);
   });
 
   it('nomme la note la plus proche', () => {

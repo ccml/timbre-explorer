@@ -12,6 +12,8 @@ import { AudioEngine } from './core/audio/audio-engine.service';
 import { ComparisonService } from './core/audio/comparison.service';
 import { GUIDED_NOTE, NotePlayer } from './core/audio/note-player.service';
 import { ImportService } from './core/import/import.service';
+import { MAX_RECORDING_SECONDS, MicrophoneService } from './core/import/microphone.service';
+import { levelToHeight } from './core/dsp/levels';
 import { ComputerKeyboardService } from './core/input/computer-keyboard.service';
 import { PerformanceService } from './core/input/performance.service';
 import { ChallengeService } from './core/lessons/challenge.service';
@@ -74,6 +76,11 @@ export class App {
   );
   protected readonly tweaker = inject(TweakService);
   protected readonly importer = inject(ImportService);
+  protected readonly mic = inject(MicrophoneService);
+  protected readonly maxSeconds = MAX_RECORDING_SECONDS;
+  /** Le vu-mètre suit les décibels, comme les barres : un son faible reste visible. */
+  protected readonly meterHeight = computed(() => levelToHeight(this.mic.level()));
+  protected readonly recordedSeconds = computed(() => Math.floor(this.mic.seconds()));
   protected readonly importedId = IMPORTED_ID;
   protected readonly families = PRESET_FAMILIES;
 
