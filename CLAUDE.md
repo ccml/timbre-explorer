@@ -36,12 +36,13 @@ Décidé :
   d'origine (12 s au plus).
 - Comparaison A/B pour tous les timbres : la version éditée face au son importé, ou
   au timbre de départ s'il n'y a pas d'enregistrement.
-- Vingt-neuf timbres fournis, rangés par famille (`presets.ts`). Vingt viennent
-  d'enregistrements du domaine public et sont générés par
+- Trente-deux timbres fournis, rangés par famille (`presets.ts`). Vingt-deux
+  viennent d'enregistrements du domaine public et sont générés par
   `node scripts/generate-presets.mjs` (`recorded-presets.ts`, à ne pas modifier à
-  la main) ; les autres sont écrits à la main, dont les percussions à lames et le kalimba,
-  aux partiels non harmoniques que l'analyse ne rend pas. Les sons sources sont dans
-  `samples/` et dans MyPianoTool : l'application ne les contient pas.
+  la main) ; les autres sont écrits à la main, dont les percussions à lames ou à
+  tubes et le kalimba, aux partiels non harmoniques que l'analyse ne rend pas. Les
+  sons sources sont dans `samples/` et dans MyPianoTool : l'application ne les
+  contient pas.
 - Parcours « Découvrir » : sept étapes pour comprendre le timbre (écouter, agir,
   puis lire l'explication), et un lexique ouvert d'un clic sur les mots techniques.
 - Boutons « Rendre plus » brillant, doux, creux, nasillard, percussif, soufflé
@@ -147,7 +148,8 @@ enveloppe de chacun par moindres carrés, et bruit (`noise.ts`).
   percussion n'est pas bien rendue ; un accord est refusé ou mal analysé.
 - Les partiels suivent une **loi commune** (échelle et raideur) estimée par
   médianes : ne pas revenir aux fréquences mesurées une à une, que des anches
-  désaccordées faussent.
+  désaccordées faussent. Un étirement n'est retenu que si trois partiels nets
+  (à -40 dB du plus fort au plus) le montrent : un son presque pur reste harmonique.
 - Le **bruit** est lu entre les partiels, après avoir retranché ce qu'y étale la
   reconstitution des partiels seuls (sinon toute attaque franche passe pour du
   bruit). Le choc des notes graves reste le moins sûr. Le filtre du processeur

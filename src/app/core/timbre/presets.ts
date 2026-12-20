@@ -107,6 +107,30 @@ const HANDMADE: readonly Preset[] = [
       noise: { ...NO_NOISE, attackLevel: 0.2, attackDuration: 0.03, attackColor: 3000 },
     },
   },
+  {
+    id: 'cloches-tubulaires',
+    timbre: {
+      version: TIMBRE_VERSION,
+      name: 'Cloches tubulaires',
+      // Tube libre aux deux bouts : ses partiels suivent les carrés 5², 7², 9², 11²…
+      // Ceux à × 2 ; × 2,99 ; × 4,17 sonnent presque comme les harmoniques 2, 3 et 4
+      // d'une fondamentale absente : l'oreille entend la note (× 1) sans qu'aucun
+      // partiel n'y soit. Plus ils sont aigus, plus ils s'éteignent vite.
+      partials: [
+        barPartial(0.62, 0.1),
+        barPartial(1.21, 0.3),
+        barPartial(2, 1),
+        barPartial(2.99, 0.8, 0.7),
+        barPartial(4.17, 0.6, 0.5),
+        barPartial(5.56, 0.3, 0.3),
+        barPartial(7.14, 0.15, 0.2),
+      ],
+      // Le tube sonne longtemps ; la pédale d'étouffoir l'arrête quand on lâche.
+      envelope: { attack: 0.002, decay: 8, sustain: 0, release: 1.5 },
+      // Coup du maillet de cuir sur le haut du tube.
+      noise: { ...NO_NOISE, attackLevel: 0.15, attackDuration: 0.02, attackColor: 2500 },
+    },
+  },
   // L'éclat des cuivres vient des harmoniques aigus, qui arrivent en dernier.
   harmonic(
     'cor',
@@ -204,7 +228,9 @@ const FAMILIES: readonly { name: string; ids: readonly string[] }[] = [
     name: 'Vents',
     ids: [
       'flute',
+      'piccolo',
       'flute-a-bec',
+      'ocarina',
       'clarinette',
       'hautbois',
       'basson',
@@ -223,7 +249,15 @@ const FAMILIES: readonly { name: string; ids: readonly string[] }[] = [
   },
   {
     name: 'Percussions',
-    ids: ['cloche', 'glockenspiel', 'vibraphone', 'marimba', 'xylophone', 'kalimba'],
+    ids: [
+      'cloche',
+      'cloches-tubulaires',
+      'glockenspiel',
+      'vibraphone',
+      'marimba',
+      'xylophone',
+      'kalimba',
+    ],
   },
   { name: 'Synthèse', ids: ['son-pur'] },
 ];

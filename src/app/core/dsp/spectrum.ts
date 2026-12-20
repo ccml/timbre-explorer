@@ -59,6 +59,12 @@ export interface FoundPartial {
 
 /** Raideur maximale admise ; un piano reste bien en dessous. */
 const MAX_STIFFNESS = 0.01;
+/**
+ * Plus faible (-40 dB du plus fort), un partiel est trop mal mesuré pour prouver
+ * un étirement : il en faut au moins MIN_STRETCHED_PARTIALS au-dessus.
+ */
+const LAW_FLOOR = 0.01;
+const MIN_STRETCHED_PARTIALS = 3;
 /** Étirement du dernier partiel sous lequel le son est tenu pour harmonique. */
 const HARMONIC_TOLERANCE = 0.002;
 
@@ -143,6 +149,7 @@ export function findPartials(
   const found: { frequency: number; audible: boolean }[] = [];
   const points: { k: number; ratio: number }[] = [];
   let series: Series = { scale: 1, stiffness: 0 };
+  let strong = 0;
   for (let k = 1; k <= max; k++) {
     const expected = base * stretch(k, series);
     if (expected + base / 2 > limit) {
@@ -153,6 +160,7 @@ export function findPartials(
     const audible = peak.amplitude > 1.5 * noise && peak.amplitude > 0.0005 * strongest.amplitude;
     if (audible && peak.amplitude > 4 * noise) {
       points.push({ k, ratio: peak.frequency / base });
+      strong += peak.amplitude > LAW_FLOOR * strongest.amplitude ? 1 : 0;
       series = fitSeries(points);
     }
     found.push({ frequency: audible ? peak.frequency : expected, audible });
@@ -163,7 +171,10 @@ export function findPartials(
   const { stiffness } = series;
   // Jugé sur le dernier partiel net : au-delà, la loi n'est qu'extrapolée.
   const last = points.at(-1)?.k ?? 1;
-  const harmonic = Math.sqrt(1 + stiffness * last ** 2) - 1 < HARMONIC_TOLERANCE;
+  // Un son presque pur (ocarina) n'a que des partiels faibles à part le premier.
+  const harmonic =
+    strong < MIN_STRETCHED_PARTIALS ||
+    Math.sqrt(1 + stiffness * last ** 2) - 1 < HARMONIC_TOLERANCE;
   const law: Series = { scale: 1, stiffness: harmonic ? 0 : stiffness };
   // Le premier partiel vaut toujours 1 : c'est lui qui donne la note.
   const first = stretch(1, law);

@@ -4,8 +4,8 @@ import { Envelope, NO_NOISE, Noise, TIMBRE_VERSION, Timbre } from './timbre';
 /**
  * Timbres tirés d'enregistrements du domaine public : Splendid Grand Piano
  * (Akai), FreePats (piano droit, piano électrique, accordéon, guitare), VCSL
- * (clavecin, saxophone, harpe, flûte à bec, harmonica) et VSCO 2 (flûte, clarinette,
- * hautbois, basson, trompette, trombone, tuba, cordes frottées).
+ * (clavecin, saxophone, harpe, flûte à bec, ocarina, harmonica) et VSCO 2 (flûte,
+ * piccolo, clarinette, hautbois, basson, trompette, trombone, tuba, cordes frottées).
  */
 
 /** Rapport, niveau, puis facteurs d'attaque, de déclin, de maintien et de relâchement. */
@@ -695,6 +695,52 @@ export const RECORDED_PRESETS = [
       [11, 0.0026096, 1, 1, 1, 1],
       [12, 0, 1, 1, 1, 1],
       [13, 0.0012162, 1, 1, 1, 1],
+    ],
+  ),
+  // piccolo_G5_sustain1.wav
+  recorded(
+    'piccolo',
+    'Piccolo',
+    { attack: 0.041492, decay: 1.5345, sustain: 1, release: 0.15774 },
+    {
+      attackLevel: 0.030327,
+      attackDuration: 0.073623,
+      attackColor: 2371.4,
+      breathLevel: 0.0087879,
+      breathColor: 9085.2,
+    },
+    [
+      [1, 1, 0.998, 1, 1, 1.001],
+      [2, 0.081521, 0.81, 1, 0.186, 1.123],
+      [3, 0.027823, 8, 1, 1, 0.125],
+      [4, 0.0050567, 8, 1, 1, 1.109],
+      [5, 0.0064134, 8, 1, 1, 0.987],
+      [6, 0.0024313, 1, 1, 1, 1],
+      [7, 0.0013543, 1, 1, 1, 1],
+      [8, 0, 1, 1, 1, 1],
+      [9, 0.0015101, 1, 1, 1, 1],
+    ],
+  ),
+  // StdOcarina_Sus_A4.wav
+  recorded(
+    'ocarina',
+    'Ocarina',
+    { attack: 0.049038, decay: 0.2, sustain: 1, release: 0.2 },
+    {
+      attackLevel: 0.014848,
+      attackDuration: 0.25,
+      attackColor: 1333.5,
+      breathLevel: 0.0073965,
+      breathColor: 1615.6,
+    },
+    [
+      [1, 1, 1, 1, 1, 1],
+      [2, 0.0024623, 1, 1, 1, 1],
+      [3, 0.002972, 1, 1, 1, 1],
+      [4, 0.0022757, 1, 1, 1, 1],
+      [5, 0.0023128, 1, 1, 1, 1],
+      [6, 0.0011656, 1, 1, 1, 1],
+      [7, 0.0013154, 1, 1, 1, 1],
     ],
   ),
   // DCClar_susLong_F3_v3_rr1_sum.wav

@@ -70,6 +70,15 @@ const SOURCES = [
     name: 'Flûte à bec',
     file: 'samples/flute-a-bec/AltRecorder_Sus_F#4_rr1_Main.wav',
   },
+  { id: 'piccolo', name: 'Piccolo', file: 'samples/piccolo/piccolo_G5_sustain1.wav' },
+  // Le fichier coupe la note net (le relâchement est enregistré à part) : sans la
+  // fin, l'analyse garde le relâchement par défaut au lieu de 10 ms.
+  {
+    id: 'ocarina',
+    name: 'Ocarina',
+    file: 'samples/ocarina/StdOcarina_Sus_A4.wav',
+    seconds: 5.5,
+  },
   {
     id: 'clarinette',
     name: 'Clarinette',
@@ -128,8 +137,8 @@ import { Envelope, NO_NOISE, Noise, TIMBRE_VERSION, Timbre } from './timbre';
 /**
  * Timbres tirés d'enregistrements du domaine public : Splendid Grand Piano
  * (Akai), FreePats (piano droit, piano électrique, accordéon, guitare), VCSL
- * (clavecin, saxophone, harpe, flûte à bec, harmonica) et VSCO 2 (flûte, clarinette,
- * hautbois, basson, trompette, trombone, tuba, cordes frottées).
+ * (clavecin, saxophone, harpe, flûte à bec, ocarina, harmonica) et VSCO 2 (flûte,
+ * piccolo, clarinette, hautbois, basson, trompette, trombone, tuba, cordes frottées).
  */
 
 /** Rapport, niveau, puis facteurs d'attaque, de déclin, de maintien et de relâchement. */

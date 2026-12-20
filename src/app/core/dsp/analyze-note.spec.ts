@@ -126,6 +126,17 @@ describe('analyse d’une note', () => {
     }
   });
 
+  it('ne tire pas d’étirement de partiels presque muets', () => {
+    // Ocarina : un son presque pur ; à -50 dB, la fréquence d'un partiel est mal mesurée.
+    const ratio = (k: number) => k * Math.sqrt(1 + 0.005 * k * k);
+    const partials = [
+      { ratio: 1, level: 1 },
+      ...[2, 3, 4, 5, 6].map((k) => ({ ratio: ratio(k), level: 0.003 })),
+    ];
+    const result = analyze(play(partials, 440));
+    result.partials.forEach(({ ratio }, i) => expect(ratio, `${i + 1}`).toBe(i + 1));
+  });
+
   it('ne prend pas un tremblement pour un déclin', () => {
     // Deux anches désaccordées : 4 battements par seconde sur la fondamentale.
     const result = analyze(

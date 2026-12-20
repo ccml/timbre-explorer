@@ -17,16 +17,22 @@ export const CHALLENGE_LEVELS: readonly ChallengeLevel[] = [
   { id: 'instrument', label: 'Instrument', partials: 10, instrument: true },
 ];
 
-/** Instruments dont les partiels forment une série : l'oreille peut les démêler. */
+/**
+ * Instruments dont les partiels forment une série : l'oreille peut les démêler.
+ * Piccolo et ocarina sont presque des sons purs : le départ serait déjà la réponse.
+ */
 const INSTRUMENTS = PRESETS.filter(
   ({ id }) =>
     ![
       'cloche',
+      'cloches-tubulaires',
       'glockenspiel',
       'vibraphone',
       'marimba',
       'xylophone',
       'kalimba',
+      'piccolo',
+      'ocarina',
       'son-pur',
     ].includes(id),
 );

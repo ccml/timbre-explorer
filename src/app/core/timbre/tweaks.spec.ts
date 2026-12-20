@@ -24,7 +24,8 @@ describe('« Rendre le son plus… »', () => {
       const bright = apply('bright', timbre);
       expect(brightness(bright), id).toBeGreaterThan(brightness(timbre));
       expect(energy(bright), id).toBeLessThan(energy(timbre) * 1.01);
-      if (id !== 'son-pur') {
+      // Sons purs ou presque : pas d'aigus à baisser, ils sont déjà doux.
+      if (!['son-pur', 'ocarina'].includes(id)) {
         expect(brightness(apply('soft', timbre)), id).toBeLessThan(brightness(timbre));
       }
     }

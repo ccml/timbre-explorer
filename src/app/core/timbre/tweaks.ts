@@ -65,15 +65,17 @@ function brighter(timbre: Timbre): Timbre {
   const levels = partials.map((p) => p.level);
   const loudest = Math.max(...levels);
   const gains = tilt(partials);
-  const last = levels.findLastIndex((v) => v > 0);
+  // Un son pur, ou presque (rien au-dessus du premier partiel à plus de −40 dB),
+  // n'a pas d'aigus assez forts à monter : on prolonge sa série après ce partiel.
+  const nearlyPure = levels.findLastIndex((v) => v >= 0.01 * loudest) === 0;
+  const last = nearlyPure ? 0 : levels.findLastIndex((v) => v > 0);
   if (last < 0) {
     return timbre;
   }
   return withLevels(
     timbre,
     levels.map((level, i) => {
-      // Un son pauvre n'a pas d'aigus à monter : on prolonge sa série.
-      const source = i > last && i <= last + 2 ? levels[last] / 2 : level;
+      const source = i > last && i <= last + 2 ? Math.max(level, levels[last] / 2) : level;
       return Math.min(loudest, source * gains[i]);
     }),
   );

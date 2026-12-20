@@ -106,3 +106,15 @@ clarinette/DCClar_susLong_D3_v3_rr1_sum.wav
 clarinette/DCClar_susLong_F3_v3_rr1_sum.wav
   https://github.com/sgossner/VSCO-2-CE (commit 440300901dfe9275fd84e0b7763af1f8443ae62e)
   Woodwinds/Clarinet/susLong/DCClar_susLong_F3_v3_rr1_sum.wav
+piccolo/piccolo_C5_sustain1.wav
+  https://github.com/sgossner/VSCO-2-CE (commit 440300901dfe9275fd84e0b7763af1f8443ae62e)
+  Woodwinds/Piccolo/Sus/piccolo_C5_sustain1.wav
+piccolo/piccolo_G5_sustain1.wav
+  https://github.com/sgossner/VSCO-2-CE (commit 440300901dfe9275fd84e0b7763af1f8443ae62e)
+  Woodwinds/Piccolo/Sus/piccolo_G5_sustain1.wav
+ocarina/StdOcarina_Sus_A4.wav
+  https://github.com/sgossner/VCSL (commit c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e)
+  Aerophones/Edge-blown Aerophones/Ocarina, Typical/Sustains/Sus/StdOcarina_Sus_A4.wav
+ocarina/StdOcarina_Sus_C5.wav
+  https://github.com/sgossner/VCSL (commit c1ea7bcc3c7309650ab0da9d15c9cd1fbc4a4c7e)
+  Aerophones/Edge-blown Aerophones/Ocarina, Typical/Sustains/Sus/StdOcarina_Sus_C5.wav

@@ -104,6 +104,7 @@ describe('nombre de partiels', () => {
       ['marimba', 11],
       ['glockenspiel', 9],
       ['kalimba', 18],
+      ['cloches-tubulaires', 8],
     ] as const) {
       const source = preset(id);
       const { timbre } = withPartialCount(source, source.partials.length + 1);
@@ -148,7 +149,7 @@ describe('parseTimbre', () => {
   });
 
   it('range tous les timbres fournis, sans doublon', () => {
-    expect(PRESETS).toHaveLength(29);
+    expect(PRESETS).toHaveLength(32);
     expect(PRESETS.every(Boolean)).toBe(true);
     expect(new Set(PRESETS.map(({ id }) => id)).size).toBe(PRESETS.length);
   });
